@@ -9,6 +9,8 @@ primary_region = "sin"
   PAPERPILOT_UPLOAD_DIR = "/data/uploads"
   PAPERPILOT_AUTH_REQUIRED = "true"
   PAPERPILOT_AUTH_COOKIE_SECURE = "true"
+  PAPERPILOT_LLM_BASE_URL = "https://api.groq.com/openai/v1"
+  PAPERPILOT_LLM_MODEL = "openai/gpt-oss-120b"
 
 [http_service]
   internal_port = 8080
