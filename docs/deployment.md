@@ -14,7 +14,7 @@ The existing local Ollama endpoint (`localhost:11434`) is not reachable by a Fly
 
 1. Install and authenticate Fly's CLI, then verify the app name in `fly.toml` is available.
 2. Set the required password, signing secret, and cloud-model settings in the Fly dashboard's secret settings.
-3. Create the Fly app and a persistent volume named `paperpilot_data` in the configured region.
+3. Create the Fly app using `fly.toml`. Its `initial_size` mount setting can create the `paperpilot_data` volume on first launch; confirm it exists in the configured region before deploying.
 4. Deploy from the repository root with `fly deploy`.
 5. Verify `/health`, the login screen, and a test paper upload before using real papers.
 
