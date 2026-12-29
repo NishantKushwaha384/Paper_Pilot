@@ -6,18 +6,19 @@ if __package__ in (None, ""):
 
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
-from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
-from app.api import analysis
+from app.api import analysis, auth
 from app.api.papers import router
+from app.config import get_settings
+from app.core.auth import is_valid_session_token
 from app.core.database import Base, engine, get_db
 from app.models import AgentLog, AgentRun
 
@@ -60,8 +61,28 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(auth.router)
 app.include_router(router)
 app.include_router(analysis.router)
+
+
+@app.middleware("http")
+async def require_api_auth(request: Request, call_next):
+    path = request.url.path
+    if (
+        not path.startswith("/api/")
+        or path in {"/api/auth/login", "/api/auth/status"}
+        or request.method == "OPTIONS"
+    ):
+        return await call_next(request)
+
+    settings = get_settings()
+    if settings.auth_enabled and not is_valid_session_token(
+        request.cookies.get(auth.COOKIE_NAME),
+        settings.auth_secret,
+    ):
+        return JSONResponse(status_code=401, content={"detail": "Authentication required."})
+    return await call_next(request)
 
 
 @app.get("/health")

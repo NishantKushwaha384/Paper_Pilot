@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -25,6 +26,26 @@ class Settings(BaseSettings):
     fast_llm_model: str = ""
     fast_llm_api_key: str = ""
     max_context_words: int = 6000
+    auth_required: bool = False
+    auth_password: str = ""
+    auth_secret: str = ""
+    auth_cookie_secure: bool = False
+
+    @model_validator(mode="after")
+    def validate_auth_settings(self) -> "Settings":
+        if bool(self.auth_password) != bool(self.auth_secret):
+            raise ValueError("PAPERPILOT_AUTH_PASSWORD and PAPERPILOT_AUTH_SECRET must be set together.")
+        if self.auth_required and not self.auth_enabled:
+            raise ValueError("Authentication is required, but its password and signing secret are missing.")
+        if self.auth_required and len(self.auth_password) < 20:
+            raise ValueError("PAPERPILOT_AUTH_PASSWORD must be at least 20 characters when auth is required.")
+        if self.auth_required and len(self.auth_secret) < 32:
+            raise ValueError("PAPERPILOT_AUTH_SECRET must be at least 32 characters when auth is required.")
+        return self
+
+    @property
+    def auth_enabled(self) -> bool:
+        return bool(self.auth_password and self.auth_secret)
 
     @property
     def index_dir(self) -> Path:

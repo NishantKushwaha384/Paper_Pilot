@@ -99,6 +99,9 @@ Edit `backend/.env` to select the model or endpoint. The `.env` file is local co
 | `PAPERPILOT_LLM_API_KEY` | Optional endpoint API key; keep secrets out of source control |
 | `PAPERPILOT_FAST_LLM_BASE_URL`, `PAPERPILOT_FAST_LLM_MODEL`, `PAPERPILOT_FAST_LLM_API_KEY` | Optional separate fast-model endpoint |
 | `PAPERPILOT_MAX_CONTEXT_WORDS` | Maximum extracted text words sent for analysis |
+| `PAPERPILOT_AUTH_REQUIRED` | Fail startup unless a valid single-user login is configured |
+| `PAPERPILOT_AUTH_PASSWORD`, `PAPERPILOT_AUTH_SECRET` | Set both to enable login and signed HTTP-only sessions; required mode enforces strong lengths |
+| `PAPERPILOT_AUTH_COOKIE_SECURE` | Set `true` when served over HTTPS; local HTTP example uses `false` |
 
 ### Frontend
 
@@ -151,6 +154,7 @@ Copy `research/evaluation_dataset/template.json`, annotate a paper, and use the 
 - Quote validation checks that a quote appears in the supplied text, not that it supports the model's conclusion.
 - An in-progress analysis may remain marked as running if the server stops unexpectedly.
 - Evaluation data and real-model benchmark results are not yet included.
-- The API currently has no authentication or authorization. Do not expose it publicly with private papers until access control and deployment storage are configured.
+- Authentication is disabled by default for local development. Set both `PAPERPILOT_AUTH_PASSWORD` and `PAPERPILOT_AUTH_SECRET` to enable the single-user login before exposing an instance publicly.
 
 See [docs/architecture.md](docs/architecture.md) for additional architecture notes and [docs/progress.md](docs/progress.md) for project status.
+Fly.io container setup is documented in [docs/deployment.md](docs/deployment.md). It is prepared but not provisioned; Fly resources may incur charges.
