@@ -1,0 +1,22 @@
+# Python environments and generated files
+.venv/
+venv/
+paper_pilot/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases, uploads, and search indexes
+*.db
+**/data/uploads/
+**/data/vector_indexes/
+
+# Frontend dependencies and build output
+node_modules/
+frontend/dist/

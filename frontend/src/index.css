@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#141a26] text-[#e6e9f0] font-['IBM_Plex_Sans',sans-serif] antialiased;
+  }
+  main {
+    @apply mx-auto max-w-7xl px-4 py-6 sm:px-6;
+  }
+  h1, h2, h3 {
+    @apply font-['Source_Serif_4',serif] font-semibold;
+  }
+  h1 {
+    @apply text-3xl tracking-tight;
+  }
+  h2 {
+    @apply text-xl;
+  }
+  a {
+    @apply text-sky-300 hover:text-sky-200 underline underline-offset-4;
+  }
+  button {
+    @apply cursor-pointer rounded-md border border-slate-600 bg-slate-800/70 px-3 py-1.5 text-sm font-medium text-slate-100 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  button[aria-pressed="true"] {
+    @apply border-slate-200 bg-slate-200 text-slate-900 hover:bg-white;
+  }
+  pre {
+    @apply whitespace-pre-wrap text-sm leading-relaxed;
+  }
+}
